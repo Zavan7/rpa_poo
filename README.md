@@ -1,78 +1,80 @@
-# Programação Orientada a Objetos (POO) em Python
-
-## Guia Completo: Teoria, Exemplos e Projeto RPA
-
----
-
-# Sumário
-
-1. O que é POO
-2. Classe e Objeto
-3. Atributos
-4. Métodos
-5. Construtor (`__init__`)
-6. Pilar 1 - Abstração
-7. Pilar 2 - Encapsulamento
-8. Pilar 3 - Herança
-9. Pilar 4 - Polimorfismo
-10. Associação
-11. Agregação
-12. Composição
-13. Métodos Estáticos
-14. Métodos de Classe
-15. Properties
-16. Classes Abstratas
-17. Boas Práticas
-18. Projeto RPA utilizando todos os pilares
-19. Estrutura Profissional do Projeto
-20. Próximos Passos
-
----
-
 # O que é POO
 
-Programação Orientada a Objetos é um paradigma que organiza o software em objetos.
+Programação Orientada a Objetos (POO) é um paradigma de programação que organiza o software em **objetos**, buscando representar entidades do mundo real dentro do código.
+
+Ao invés de criar apenas funções e variáveis soltas, a POO agrupa dados e comportamentos relacionados em uma mesma estrutura chamada **classe**.
 
 Um objeto possui:
 
-- Estado (atributos)
-- Comportamento (métodos)
+- **Estado:** informações que descrevem o objeto.
+- **Comportamento:** ações que o objeto pode executar.
 
-Exemplo do mundo real:
+Por exemplo, imagine uma pessoa.
 
-Pessoa
-
-Atributos:
+## Estado
 
 - nome
 - idade
+- altura
 
-Comportamentos:
+## Comportamento
 
 - falar
-- andar
+- caminhar
 - dormir
+
+Na POO, tentamos modelar essas características utilizando classes e objetos.
+
+## Benefícios da POO
+
+- Organização do código.
+- Reutilização através da herança.
+- Facilidade de manutenção.
+- Menor acoplamento entre componentes.
+- Maior escalabilidade para projetos grandes.
 
 ---
 
 # Classe e Objeto
 
-Classe é o molde.
+Uma **classe** funciona como um molde ou projeto para a criação de objetos.
+
+Ela define quais atributos e comportamentos os objetos terão.
 
 ```python
 class Pessoa:
     pass
 ```
 
-Objeto é uma instância da classe.
+Nesse momento criamos apenas a definição da classe.
+
+Para criar uma pessoa real dentro do programa precisamos instanciá-la:
 
 ```python
 pessoa = Pessoa()
 ```
 
+Agora `pessoa` é um objeto criado a partir da classe `Pessoa`.
+
+## Analogia
+
+Imagine uma fábrica de carros:
+
+- A planta da fábrica é a classe.
+- Cada carro produzido é um objeto.
+
+```text
+Classe -> Projeto
+Objeto -> Instância do projeto
+```
+
 ---
 
 # Atributos
+
+Atributos representam as características ou propriedades de um objeto.
+
+São os dados que descrevem o estado daquele objeto.
 
 ```python
 class Pessoa:
@@ -82,16 +84,52 @@ class Pessoa:
         self.idade = idade
 ```
 
+Criando uma instância:
+
 ```python
 pessoa = Pessoa("Vitor", 25)
+```
 
+Acessando os atributos:
+
+```python
 print(pessoa.nome)
 print(pessoa.idade)
 ```
 
+Saída:
+
+```text
+Vitor
+25
+```
+
+## O que acontece?
+
+Quando criamos o objeto:
+
+```python
+Pessoa("Vitor", 25)
+```
+
+Python armazena esses valores dentro da instância.
+
+Cada objeto possui seus próprios atributos.
+
+```python
+pessoa1 = Pessoa("João", 20)
+pessoa2 = Pessoa("Maria", 30)
+```
+
+Mesmo sendo da mesma classe, cada objeto possui seu próprio estado.
+
 ---
 
 # Métodos
+
+Métodos são funções que pertencem a uma classe.
+
+Eles definem os comportamentos que um objeto pode executar.
 
 ```python
 class Pessoa:
@@ -100,16 +138,47 @@ class Pessoa:
         print("Olá")
 ```
 
+Utilização:
+
 ```python
 pessoa = Pessoa()
+
 pessoa.falar()
 ```
+
+Saída:
+
+```text
+Olá
+```
+
+## Diferença entre função e método
+
+Função:
+
+```python
+def somar():
+    pass
+```
+
+Método:
+
+```python
+class Calculadora:
+
+    def somar(self):
+        pass
+```
+
+Todo método é uma função associada a uma classe.
 
 ---
 
 # O que é self
 
-O self representa a própria instância.
+O parâmetro `self` representa a própria instância do objeto.
+
+Ele permite que o objeto acesse seus atributos e métodos internos.
 
 ```python
 class Pessoa:
@@ -120,14 +189,49 @@ class Pessoa:
 
 ```python
 pessoa = Pessoa()
+
 pessoa.falar()
 ```
 
-Python envia automaticamente a referência do objeto.
+Saída semelhante:
+
+```text
+<__main__.Pessoa object at 0x...>
+```
+
+O Python envia automaticamente o objeto atual para o primeiro parâmetro do método.
+
+Por isso:
+
+```python
+pessoa.falar()
+```
+
+é equivalente a:
+
+```python
+Pessoa.falar(pessoa)
+```
+
+Na prática, o `self` é utilizado para acessar atributos:
+
+```python
+class Pessoa:
+
+    def __init__(self, nome):
+        self.nome = nome
+
+    def apresentar(self):
+        print(f"Meu nome é {self.nome}")
+```
 
 ---
 
-# Construtor
+# Construtor (**init**)
+
+O construtor é um método especial executado automaticamente quando um objeto é criado.
+
+Sua principal função é inicializar atributos.
 
 ```python
 class Pessoa:
@@ -136,19 +240,72 @@ class Pessoa:
         self.nome = nome
 ```
 
-Executado quando o objeto é criado.
+Quando fazemos:
 
 ```python
-p = Pessoa("João")
+pessoa = Pessoa("João")
 ```
+
+O Python executa automaticamente o método `__init__()`.
+
+Após a execução:
+
+```python
+print(pessoa.nome)
+```
+
+Saída:
+
+```text
+João
+```
+
+## Por que usar construtores?
+
+Sem construtor:
+
+```python
+pessoa = Pessoa()
+
+pessoa.nome = "João"
+```
+
+Com construtor:
+
+```python
+pessoa = Pessoa("João")
+```
+
+O objeto já nasce em um estado válido.
 
 ---
 
 # Pilar 1 - Abstração
 
-Abstração significa esconder detalhes internos e expor apenas o necessário.
+Abstração consiste em esconder detalhes complexos e expor apenas o que é necessário para utilizar um objeto.
 
-Exemplo:
+O objetivo é simplificar a utilização do sistema.
+
+Imagine um carro.
+
+Quando você gira a chave:
+
+```text
+Motor liga
+Combustível é injetado
+Sensores são acionados
+Sistema elétrico é inicializado
+```
+
+Mas você não precisa conhecer todos esses detalhes.
+
+Você apenas executa:
+
+```text
+Ligar carro
+```
+
+No código acontece o mesmo.
 
 ```python
 class Carro:
@@ -157,11 +314,22 @@ class Carro:
         print("Ligando carro")
 ```
 
-O usuário não precisa saber como o motor funciona.
+Quem utiliza a classe não precisa saber como a lógica interna foi implementada.
+
+## Benefícios
+
+- Redução da complexidade.
+- Código mais legível.
+- Menor acoplamento.
+- Facilidade de manutenção.
 
 ---
 
 # Classes Abstratas
+
+Uma classe abstrata define um contrato que deve ser seguido pelas classes filhas.
+
+Ela não representa um objeto específico, mas uma ideia genérica.
 
 ```python
 from abc import ABC, abstractmethod
@@ -173,6 +341,8 @@ class Animal(ABC):
         pass
 ```
 
+Agora toda classe que herdar de `Animal` será obrigada a implementar `emitir_som()`.
+
 ```python
 class Cachorro(Animal):
 
@@ -180,166 +350,13 @@ class Cachorro(Animal):
         print("Au Au")
 ```
 
----
-
-# Pilar 2 - Encapsulamento
-
-Protege os dados internos.
-
-## Público
+Isso garante padronização no sistema.
 
 ```python
-self.nome
-```
-
-## Protegido
-
-```python
-self._nome
-```
-
-## Privado
-
-```python
-self.__nome
-```
-
----
-
-## Exemplo
-
-```python
-class Conta:
-
-    def __init__(self):
-        self.__saldo = 0
-
-    def depositar(self, valor):
-        self.__saldo += valor
-
-    def consultar_saldo(self):
-        return self.__saldo
-```
-
----
-
-# Property
-
-Forma moderna de encapsulamento.
-
-```python
-class Pessoa:
-
-    def __init__(self):
-        self._idade = 0
-
-    @property
-    def idade(self):
-        return self._idade
-
-    @idade.setter
-    def idade(self, valor):
-
-        if valor < 0:
-            raise ValueError("Inválido")
-
-        self._idade = valor
-```
-
----
-
-# Pilar 3 - Herança
-
-Permite reutilizar código.
-
-```python
-class Animal:
-
-    def dormir(self):
-        print("Dormindo")
-```
-
-```python
-class Cachorro(Animal):
-
-    def latir(self):
-        print("Au Au")
-```
-
----
-
-## Herança com super()
-
-```python
-class Funcionario:
-
-    def __init__(self, nome):
-        self.nome = nome
-```
-
-```python
-class Desenvolvedor(Funcionario):
-
-    def __init__(self, nome, linguagem):
-
-        super().__init__(nome)
-
-        self.linguagem = linguagem
-```
-
----
-
-# Pilar 4 - Polimorfismo
-
-Objetos diferentes respondem à mesma interface.
-
-```python
-class Cachorro:
-
-    def emitir_som(self):
-        print("Au Au")
-```
-
-```python
-class Gato:
+class Gato(Animal):
 
     def emitir_som(self):
         print("Miau")
 ```
 
-```python
-def fazer_barulho(animal):
-    animal.emitir_som()
-```
-
----
-
-# Associação
-
-Relacionamento simples.
-
-```python
-class Professor:
-    pass
-
-class Curso:
-
-    def __init__(self, professor):
-        self.professor = professor
-```
-
----
-
-# Agregação
-
-Objetos independentes.
-
-```python
-class Aluno:
-    pass
-
-class Turma:
-
-    def __init__(self):
-        sel
-```
+Ambos seguem o mesmo contrato.
